@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Escolar CETIS 54</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <img src="LogoCetis.png" alt="Logo" class="logo-animation">
+        <h1>SISTEMA INTEGRAL - CETIS 54</h1>
+    </header>
+
+    <div class="contenedor-principal">
+        
+        <aside class="columna card">
+            <h2>👥 Lista de Usuarios</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Estado / Premio</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-usuarios">
+                    <tr onclick="seleccionarUsuario(this, 'Juan Perez')">
+                        <td>Juan Perez</td>
+                        <td class="res-user">---</td>
+                    </tr>
+                    <tr onclick="seleccionarUsuario(this, 'Maria Garcia')">
+                        <td>Maria Garcia</td>
+                        <td class="res-user">---</td>
+                    </tr>
+                    <tr onclick="seleccionarUsuario(this, 'Luis Tellez')">
+                        <td>Luis Tellez</td>
+                        <td class="res-user">---</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><small>* Haz clic en un usuario antes de girar.</small></p>
+        </aside>
+
+        <main class="columna card">
+            <div class="info-giro">
+                <h3>Usuario: <span id="user-actual">Selecciona uno</span></h3>
+                <h2 id="resultado-texto-ruleta">¡Suerte!</h2>
+            </div>
+            
+            <div class="ruleta-wrapper">
+                <div class="flecha-indicador"></div>
+                <canvas id="canvas" width="350" height="350"></canvas>
+            </div>
+            
+            <button class="btn-accion" onclick="girar()">¡GIRAR RULETA!</button>
+        </main>
+
+        <aside class="columna card">
+            <h2>🧮 La Chicharronera</h2>
+            <div class="formulario">
+                <div class="input-box">
+                    <span>a</span>
+                    <input type="number" id="valA" placeholder="0">
+                </div>
+                <div class="input-box">
+                    <span>b</span>
+                    <input type="number" id="valB" placeholder="0">
+                </div>
+                <div class="input-box">
+                    <span>c</span>
+                    <input type="number" id="valC" placeholder="0">
+                </div>
+                <button class="btn-calc" onclick="resolverCuadratica()">Calcular Resultado</button>
+            </div>
+            <div id="resultado-pantalla" class="pantalla">
+                Esperando datos...
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
