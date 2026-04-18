@@ -1,0 +1,76 @@
+:root {
+    --guinda: #800000;
+    --gris: #dcdcdc;
+    --blanco: #ffffff;
+}
+
+body { font-family: 'Arial', sans-serif; background: #eee; margin: 0; }
+
+.main-header { 
+    background: var(--guinda); 
+    color: white; 
+    text-align: center; 
+    padding: 15px;
+    border-bottom: 5px solid #5a0000;
+}
+
+.logo-animation {
+    max-height: 100px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.contenedor-principal {
+    display: grid;
+    grid-template-columns: 25% 45% 30%;
+    gap: 15px;
+    padding: 20px;
+}
+
+.card { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+    text-align: center;
+}
+
+/* TABLA */
+table { width: 100%; border-collapse: collapse; cursor: pointer; }
+th { background: var(--guinda); color: white; padding: 10px; }
+td { padding: 12px; border-bottom: 1px solid #ddd; }
+tr.selected { background: #ffebeb; border: 2px solid var(--guinda); }
+
+/* RULETA Y FLECHA */
+.ruleta-wrapper {
+    position: relative;
+    width: 350px;
+    margin: 20px auto;
+}
+
+.flecha-indicador {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; 
+    height: 0; 
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 30px solid red; /* Flecha física */
+    z-index: 100;
+}
+
+/* CHICHARRONERA */
+.formulario { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.input-box { display: flex; align-items: center; gap: 10px; width: 80%; }
+.input-box input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+.btn-calc, .btn-accion { 
+    background: var(--guinda); color: white; border: none; 
+    padding: 15px 30px; border-radius: 5px; cursor: pointer; font-weight: bold;
+}
+.pantalla { margin-top: 20px; background: #333; color: #0f0; padding: 15px; border-radius: 5px; font-family: monospace; }
